@@ -1,18 +1,29 @@
 # PackUp
 
-PackUp is a full-stack Node.js exam project for connecting dog owners through events/activities.
+**Find your pack.**
+
+PackUp is a full-stack Node.js exam project designed to connect dog owners and help them socialize their dogs.
 
 ## About
 
-Users will be able to create profiles with information about their dogs, create events and discover activities organized by other dog owners.
+Users will be able to create personal profiles, register their dogs, share posts about upcoming walks and connect with other dog owners.
+
+## Tech stack
+
+- Node.js
+- Express
+- Svelte
+- Vite
+- SQLite
 
 ## Current status
 
-Initial project structure created with Node.js and Express. Basic routes have been implemented, while the remaining functionality is planned for future development.
+The initial project structure and authentication system have been implemented. Users can sign up, log in and log out.
 
 ## Planned features
 
-- User authentication and profiles
-- Dog information linked to user profiles
-- CRUD operations for events
-- Event filtering and communication between users
+- User profiles
+- Dog profiles
+- CRUD operations for posts
+- Real-time communication
+- Authorization and ownership validation

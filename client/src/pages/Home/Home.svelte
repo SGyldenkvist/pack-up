@@ -4,8 +4,9 @@
     
 </script>
 
-<h1>Home</h1>
-<p>Welcome to my fullstack auth system</p><br>
+<h1>Welcome to PackUp</h1>
+<p>Find your pack.</p>
+<p>Socialize your dog and connect with other dog owners.</p>
 
 {#if $isAuthenticated === true}
     <p>You are successfully logged in.</p>

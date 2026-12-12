@@ -15,10 +15,10 @@ export async function sendWelcomeEmail(email){
     });
 
     const info = await transporter.sendMail({
-        from: '"Mandatory 2 - Node.js :)" <noreply@example.com>',
+        from: '"PackUp" <noreply@example.com>',
         to: email,
-        subject: 'Welcome!',
-        text: 'Welcome! Your account has been created successfully.',
+        subject: 'Welcome to PackUp!',
+        text: 'Welcome! Your account has been created successfully. Find your pack!',
     });
 
     console.log('Message sent: %s', info.messageId);

@@ -1,23 +1,23 @@
 {
-  "name": "auth-nodejs",
+  "name": "packup-server",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Backend for PackUp",
+  "main": "app.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/SGyldenkvist/auth-nodejs.git"
+    "url": "git+https://github.com/SGyldenkvist/pack-up.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "bugs": {
-    "url": "https://github.com/SGyldenkvist/auth-nodejs/issues"
+    "url": "https://github.com/SGyldenkvist/pack-up/issues"
   },
-  "homepage": "https://github.com/SGyldenkvist/auth-nodejs#readme",
+  "homepage": "https://github.com/SGyldenkvist/pack-up#readme",
   "dependencies": {
     "bcrypt": "^6.0.0",
     "cors": "^2.8.6",

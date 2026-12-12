@@ -61,7 +61,7 @@ import sessionRouter from './routers/sessionRouter.js';
 app.use(sessionRouter);
 
 app.get('/', (req, res) => {
-    res.send({ data: 'Auth node.js server is running' });
+    res.send({ data: 'PackUp server is running' });
 });
 
 app.all("/{*splat}", (req, res) => {
