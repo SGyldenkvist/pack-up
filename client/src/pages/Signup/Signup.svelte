@@ -7,6 +7,7 @@
     let email = $state('');
     let password = $state('');
     let confirmPassword = $state('');
+    let name = $state('');
 
     async function signup(){
         if (password !== confirmPassword){
@@ -14,7 +15,7 @@
             return;
         }
 
-        const result = await fetchPost('/auth/signup', { email, password });
+        const result = await fetchPost('/auth/signup', { email, password, name });
 
         if (result.data === 'Account created successfully'){
             toastr.success(result.data);
@@ -43,13 +44,16 @@
 
 <div class="auth-form">
 
+    <label for="name">Profile name</label>
+    <input id="name" type="text" bind:value={name}>
+
     <label for="email">Email</label>
     <input id="email" type="email" bind:value={email}>
 
     <label for="password">Password</label>
     <input id="password" type="password" bind:value={password}>
 
-    <lable for="confirmPassword">Confirm password</lable>
+    <label for="confirmPassword">Confirm password</label>
     <input id="confirmPassword" type="password" bind:value={confirmPassword}>
 
     <button onclick={signup}>Sign up</button>

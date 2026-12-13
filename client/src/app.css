@@ -121,9 +121,19 @@ nav a:hover, nav button:hover {
 .auth-form input, .auth-form button {
   padding: 8px;
   font: inherit;
-  
 }
 
 .auth-form button {
   cursor: pointer;
+  background-color: var(--accent);
+  color: var(--bg);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  font-weight: 500;
+  padding: 12px;
+  margin-top: 8px;
+}
+
+.auth-form button:hover {
+  opacity: 0.85;
 }

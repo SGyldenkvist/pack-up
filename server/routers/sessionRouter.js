@@ -8,10 +8,10 @@ const router = Router();
 // ===== Signup =====
 
 router.post('/auth/signup', async (req, res) => {
-    const { email, password } = req.body ?? {};
+    const { email, password, name } = req.body ?? {};
 
-    if (typeof email !== 'string' || typeof password !== 'string' || !email || !password) {
-        return res.status(400).send({ data: 'Email and password are required' });
+    if (typeof email !== 'string' || !email || typeof password !== 'string' || !password || typeof name !== 'string' || !name.trim()) {
+        return res.status(400).send({ data: 'Email, password and name are required' });
     }
     
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -33,7 +33,7 @@ router.post('/auth/signup', async (req, res) => {
 
     const passwordHash = await hashPassword(password);
     
-    db.prepare('INSERT INTO users (email, password_hash) VALUES (?, ?)').run(email, passwordHash);
+    db.prepare('INSERT INTO users (email, password_hash, name) VALUES (?, ?, ?)').run(email, passwordHash, name.trim());
 
     sendWelcomeEmail(email).catch((error) => {
         console.error('Failed to send welcome email: ', error.message);
