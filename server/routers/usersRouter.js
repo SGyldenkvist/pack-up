@@ -43,6 +43,29 @@ router.put('/users/me', isAuthenticated, (req, res) => {
 
 });
 
+router.delete('/users/me', isAuthenticated, (req, res) => {
+
+    const userId = req.session.userId;
+
+    const deleteResult = db.prepare('DELETE FROM users WHERE id = ?').run(userId);
+
+    if (deleteResult.changes === 0) {
+        return res.status(404).send({ data: 'User not found'});
+    }
+
+    req.session.destroy((err) => {
+        if (err) {
+            res.clearCookie('connect.sid');
+            return res.status(500).send({ data: 'Account deleted, but session cleanup failed'});
+        }
+
+        res.clearCookie('connect.sid');
+
+        res.status(200).send({ data: 'Account deleted successfully'});
+    });
+
+});
+
 /*
 Ansvar: Administrere den enkelte brugers profil.
 
