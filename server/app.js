@@ -60,6 +60,9 @@ app.use(authRouter);
 import sessionRouter from './routers/sessionRouter.js';
 app.use(sessionRouter);
 
+import usersRouter from './routers/usersRouter.js';
+app.use(usersRouter);
+
 app.get('/', (req, res) => {
     res.send({ data: 'PackUp server is running' });
 });
