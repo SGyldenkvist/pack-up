@@ -66,14 +66,5 @@ router.delete('/users/me', isAuthenticated, (req, res) => {
 
 });
 
-/*
-Ansvar: Administrere den enkelte brugers profil.
-
-Mangler:
-
-GET /users/:id
-PATCH ...
-DELETE
-*/
 
 export default router;

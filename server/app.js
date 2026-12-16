@@ -63,6 +63,9 @@ app.use(sessionRouter);
 import usersRouter from './routers/usersRouter.js';
 app.use(usersRouter);
 
+import dogsRouter from './routers/dogsRouter.js';
+app.use(dogsRouter);
+
 app.get('/', (req, res) => {
     res.send({ data: 'PackUp server is running' });
 });

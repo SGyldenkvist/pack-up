@@ -1,18 +1,22 @@
 import { Router } from 'express';
+import db from '../database/connection.js';
+import isAuthenticated from '../middleware/isAuthenticated.js';
 
 const router = Router();
 
-/*
-Ansvar: Administrerer hunde, der er knyttet til en bruger.
+// GET, POST, PUT, DELETE
 
-Mangler:
+router.get('/dogs', isAuthenticated, (req, res) => {
+    
+    const userId = req.session.userId;
 
-GET /users/:id/dogs
-POST /dogs
-PATCH /dogs/:id
-DELTE /dogs/:id
+    const foundDogs = db.prepare('SELECT * FROM dogs WHERE user_id = ?').all(userId);
 
-*/
+    res.send({ data: foundDogs})
+
+});
+
+
 
 
 export default router;
