@@ -1,6 +1,6 @@
 <script>
     import { onMount } from 'svelte';
-    import { fetchGet, fetchPost } from '../../util/fetch.js';
+    import { fetchGet, fetchPost, fetchPut } from '../../util/fetch.js';
     import toastr from 'toastr';
 
     let dogs = $state([]);
@@ -10,6 +10,8 @@
     let birth_date = $state('');
     let gender = $state('');
     let bio = $state('');
+
+    let editingDogId = $state(null);
 
     onMount(async () => {
         await loadDogs();
@@ -39,11 +41,7 @@
             if (result.data === 'Dog was successfully created'){
                 toastr.success(result.data);
 
-                name ='';
-                breed = '';
-                birth_date = '';
-                gender = '';
-                bio = '';
+                resetForm();
 
                 await loadDogs();
 
@@ -59,15 +57,58 @@
         
         
     };
+
+    function editDog(dog) {
+        editingDogId = dog.id;
+
+        name = dog.name;
+        breed = dog.breed ?? '';
+        birth_date = dog.birth_date ?? '';
+        gender = dog.gender ?? '';
+        bio = dog.bio ?? '';
+    };
+
+    async function updateDog(event) {
+        event.preventDefault();
+
+        try{
+            const result = await fetchPut(`/dogs/${editingDogId}`, { name, breed, birth_date, gender, bio});
+
+            if (result.data === 'Dog updated successfully'){
+                toastr.success(result.data);
+
+                resetForm();
+
+                await loadDogs();
+
+            } else {
+                toastr.error(result.data);
+            }
+
+        } catch (error) {
+            toastr.error('Unable to update dog. Please try again.')
+
+        
+        }
+    };
+
+    function resetForm() {
+        editingDogId = null;
+        name = '';
+        breed = '';
+        birth_date = '';
+        gender = '';
+        bio = '';
+    }
     
 
    
 </script>
 <h1>My dogs</h1>
 
-<h2>Register your dog</h2>
+<h2>{editingDogId === null ? 'Register your dog' : 'Edit your dog'}</h2>
 
-<form class="auth-form" onsubmit={createDog}>
+<form class="auth-form" onsubmit={editingDogId === null ? createDog : updateDog}>
 
     <label for="name">Name</label>
     <input id="name" type="text" bind:value={name} required />
@@ -85,7 +126,11 @@
     <textarea id="bio" bind:value={bio} ></textarea>
 
 
-    <button type="submit">Register dog</button>
+    <button type="submit">{editingDogId === null ? 'Register dog' : 'Save changes'}</button>
+
+    {#if editingDogId !== null}
+        <button type="button" onclick={resetForm}>Cancel</button>
+    {/if}
 
 </form>
 
@@ -95,4 +140,5 @@
     <p>{dog.birth_date}</p>
     <p>{dog.gender}</p>
     <p>{dog.bio}</p>
+    <button type="button" onclick={() => editDog(dog)}>Edit</button>
 {/each}
