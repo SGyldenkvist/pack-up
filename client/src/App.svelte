@@ -9,6 +9,7 @@
     import { fetchPost } from './util/fetch.js';
     import PrivateRoute from './components/PrivateRoute.svelte';
     import toastr from 'toastr';
+    import Profile from './pages/Profile/Profile.svelte';
 
     const url = '';
 
@@ -40,6 +41,7 @@
 
     {#if $isAuthenticated === true}
       <Link to="/dashboard">Dashboard</Link>
+      <Link to="/profile">My profile</Link>
       <button onclick={logout}>Logout</button>
     {:else if $isAuthenticated === false}
       <Link to="/login">Login</Link>
@@ -59,6 +61,12 @@
     <Route path="/dashboard">
       <PrivateRoute>
         <Dashboard />
+      </PrivateRoute>
+    </Route>
+
+    <Route path="/profile">
+      <PrivateRoute>
+        <Profile />
       </PrivateRoute>
     </Route>
 
