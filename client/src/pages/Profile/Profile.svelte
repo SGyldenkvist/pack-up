@@ -72,7 +72,6 @@
         } catch (error){
             toastr.error('Unable to confirm deletion. Please check your account status.');
         }
-        
 
     };
 

@@ -10,6 +10,7 @@
     import PrivateRoute from './components/PrivateRoute.svelte';
     import toastr from 'toastr';
     import Profile from './pages/Profile/Profile.svelte';
+    import Dogs from './pages/Dogs/Dogs.svelte';
 
     const url = '';
 
@@ -42,6 +43,7 @@
     {#if $isAuthenticated === true}
       <Link to="/dashboard">Dashboard</Link>
       <Link to="/profile">My profile</Link>
+      <Link to="/dogs">My dogs</Link>
       <button onclick={logout}>Logout</button>
     {:else if $isAuthenticated === false}
       <Link to="/login">Login</Link>
@@ -67,6 +69,12 @@
     <Route path="/profile">
       <PrivateRoute>
         <Profile />
+      </PrivateRoute>
+    </Route>
+
+    <Route path="/dogs">
+      <PrivateRoute>
+        <Dogs />
       </PrivateRoute>
     </Route>
 

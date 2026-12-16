@@ -4,7 +4,6 @@ import isAuthenticated from '../middleware/isAuthenticated.js';
 
 const router = Router();
 
-// GET, POST, PUT, DELETE
 
 router.get('/dogs', isAuthenticated, (req, res) => {
     
@@ -108,11 +107,7 @@ router.delete('/dogs/:id', isAuthenticated, (req, res) => {
 
     res.status(200).send({ data: 'Dog deleted successfully' });
 
-
 });
-
-
-
 
 
 export default router;
