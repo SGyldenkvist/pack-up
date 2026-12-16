@@ -1,6 +1,6 @@
 <script>
     import { onMount } from 'svelte';
-    import { fetchGet, fetchPost, fetchPut } from '../../util/fetch.js';
+    import { fetchGet, fetchPost, fetchPut, fetchDelete } from '../../util/fetch.js';
     import toastr from 'toastr';
 
     let dogs = $state([]);
@@ -99,7 +99,32 @@
         birth_date = '';
         gender = '';
         bio = '';
-    }
+    };
+
+    async function deleteDog(dogId) {
+        const confirmed = window.confirm('Are you sure you want to delete this dog?');
+
+        if (!confirmed){ 
+            return; 
+        }
+
+        try {
+            const result = await fetchDelete(`/dogs/${dogId}`);
+
+            if (result.data === 'Dog deleted successfully') {
+                toastr.success(result.data);
+
+                if (editingDogId === dogId) {
+                    resetForm();
+                }
+                await loadDogs();
+            } else {
+                toastr.error(result.data);
+            }
+        } catch (error) {
+            toastr.error('Unable to delete dog. Please try again');
+        }
+    };
     
 
    
@@ -141,4 +166,5 @@
     <p>{dog.gender}</p>
     <p>{dog.bio}</p>
     <button type="button" onclick={() => editDog(dog)}>Edit</button>
+    <button type="button" onclick={() => deleteDog(dog.id)}>Delete</button>
 {/each}
