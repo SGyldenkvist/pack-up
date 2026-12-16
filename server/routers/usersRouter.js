@@ -7,7 +7,7 @@ const router = Router();
 router.get('/users/me', isAuthenticated, (req, res) => {
     const userId = req.session.userId;
 
-    const currentUser = db.prepare('SELECT id, name, email, bio, location, created_at FROM users WHERE id = ?').get(userId);
+    const currentUser = db.prepare('SELECT id, name, email, bio, location, created_at AS createdAt FROM users WHERE id = ?').get(userId);
     
     if (!currentUser){
         return res.status(404).send({ data: 'User not found'});

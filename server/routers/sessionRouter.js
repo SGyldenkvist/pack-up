@@ -58,12 +58,12 @@ router.post('/auth/login', async (req, res) => {
         return res.status(401).send({ data: 'Invalid email or password' });
     }
 
-    const foundUser = db.prepare('SELECT id, password_hash FROM users WHERE email = ?').get(email);
+    const foundUser = db.prepare('SELECT id, password_hash AS passwordHash FROM users WHERE email = ?').get(email);
     if (!foundUser){
         return res.status(401).send({ data: 'Invalid email or password'});
     }
 
-    const isPasswordValid = await comparePassword(password, foundUser.password_hash);
+    const isPasswordValid = await comparePassword(password, foundUser.passwordHash);
     if (!isPasswordValid){
         return res.status(401).send({
             data: 'Invalid email or password'

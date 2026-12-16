@@ -7,7 +7,7 @@
 
     let name = $state('');
     let breed = $state('');
-    let birth_date = $state('');
+    let birthDate = $state('');
     let gender = $state('');
     let bio = $state('');
 
@@ -36,7 +36,7 @@
         event.preventDefault();
 
         try{
-            const result = await fetchPost('/dogs', { name, breed, birth_date, gender, bio });
+            const result = await fetchPost('/dogs', { name, breed, birthDate, gender, bio });
 
             if (result.data === 'Dog was successfully created'){
                 toastr.success(result.data);
@@ -63,7 +63,7 @@
 
         name = dog.name;
         breed = dog.breed ?? '';
-        birth_date = dog.birth_date ?? '';
+        birthDate = dog.birthDate ?? '';
         gender = dog.gender ?? '';
         bio = dog.bio ?? '';
     };
@@ -72,7 +72,7 @@
         event.preventDefault();
 
         try{
-            const result = await fetchPut(`/dogs/${editingDogId}`, { name, breed, birth_date, gender, bio});
+            const result = await fetchPut(`/dogs/${editingDogId}`, { name, breed, birthDate, gender, bio});
 
             if (result.data === 'Dog updated successfully'){
                 toastr.success(result.data);
@@ -96,7 +96,7 @@
         editingDogId = null;
         name = '';
         breed = '';
-        birth_date = '';
+        birthDate = '';
         gender = '';
         bio = '';
     };
@@ -141,8 +141,8 @@
     <label for="breed">Breed</label>
     <input id="breed" type="text" bind:value={breed} />
 
-    <label for="birth_date">Birth date</label>
-    <input id="birth_date" type="date" bind:value={birth_date} />
+    <label for="birthDate">Birth date</label>
+    <input id="birthDate" type="date" bind:value={birthDate} />
 
     <label for="gender">Gender</label>
     <input id="gender" type="text" bind:value={gender} />
@@ -162,7 +162,7 @@
 {#each dogs as dog (dog.id)}
     <h2>{dog.name}</h2>
     <p>{dog.breed}</p>
-    <p>{dog.birth_date}</p>
+    <p>{dog.birthDate}</p>
     <p>{dog.gender}</p>
     <p>{dog.bio}</p>
     <button type="button" onclick={() => editDog(dog)}>Edit</button>
