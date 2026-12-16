@@ -90,8 +90,27 @@ router.put('/dogs/:id', isAuthenticated, (req, res) => {
 
     res.status(200).send({ data: 'Dog updated successfully'});
 
+});
 
-})
+router.delete('/dogs/:id', isAuthenticated, (req, res) => {
+    const userId = req.session.userId;
+    const dogId = Number(req.params.id);
+
+    if (!Number.isInteger(dogId) || dogId <= 0) {
+        return res.status(400).send({ data: 'Invalid dog ID'});
+    }
+
+    const deleteResult = db.prepare('DELETE FROM dogs WHERE id = ? AND user_id = ?').run(dogId, userId);
+
+    if (deleteResult.changes === 0){
+        return res.status(404).send({ data: 'Dog not found'});
+    }
+
+    res.status(200).send({ data: 'Dog deleted successfully' });
+
+
+});
+
 
 
 
