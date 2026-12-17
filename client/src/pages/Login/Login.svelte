@@ -14,7 +14,7 @@
 
         if ($isAuthenticated === true && result.data === 'Login successful'){
             toastr.success(result.data);
-            navigate('/dashboard', { replace: true});
+            navigate('/posts', { replace: true});
         } else {
             toastr.error(result.data);
             password = '';

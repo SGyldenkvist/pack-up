@@ -25,7 +25,7 @@
             await checkAuthentication();
 
             if ($isAuthenticated === true && loginResult.data === 'Login successful'){
-                navigate('/dashboard', { replace: true });
+                navigate('/posts', { replace: true });
             } else {
                 toastr.warning('Account created. Please log in.');
                 navigate('/login', { replace: true });

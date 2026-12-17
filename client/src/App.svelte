@@ -3,7 +3,6 @@
     import Home from './pages/Home/Home.svelte';
     import Login from './pages/Login/Login.svelte';
     import Signup from './pages/Signup/Signup.svelte';
-    import Dashboard from './pages/Dashboard/Dashboard.svelte';
     import { onMount } from 'svelte';
     import { checkAuthentication, isAuthenticated } from './stores/authenticationStore.js';
     import { fetchPost } from './util/fetch.js';
@@ -11,6 +10,8 @@
     import toastr from 'toastr';
     import Profile from './pages/Profile/Profile.svelte';
     import Dogs from './pages/Dogs/Dogs.svelte';
+    import Posts from './pages/Posts/Posts.svelte';
+
 
     const url = '';
 
@@ -41,7 +42,7 @@
     <Link to="/">Home</Link>
 
     {#if $isAuthenticated === true}
-      <Link to="/dashboard">Dashboard</Link>
+      <Link to="/posts">Feed</Link>
       <Link to="/profile">My profile</Link>
       <Link to="/dogs">My dogs</Link>
       <button onclick={logout}>Logout</button>
@@ -60,9 +61,9 @@
 
     <Route path="/signup"><Signup /></Route>
     
-    <Route path="/dashboard">
+    <Route path="/posts">
       <PrivateRoute>
-        <Dashboard />
+        <Posts />
       </PrivateRoute>
     </Route>
 

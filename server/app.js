@@ -53,10 +53,6 @@ const authenticationLimiter = rateLimit({
 });
 app.use('/auth/login', authenticationLimiter);
 
-
-import authRouter from './routers/authRouter.js';
-app.use(authRouter);
-
 import sessionRouter from './routers/sessionRouter.js';
 app.use(sessionRouter);
 
