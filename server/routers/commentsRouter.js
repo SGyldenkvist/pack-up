@@ -35,6 +35,30 @@ router.get('/posts/:postId/comments', isAuthenticated, (req, res) => {
 
 });
 
+router.post('/posts/:postId/comments', isAuthenticated, (req, res) => {
+    const postId = Number(req.params.postId);
+    const userId = req.session.userId;
+    const { content } = req.body ?? {};
+
+    if (!Number.isInteger(postId) || postId <=0) {
+        return res.status(400).send({ data: 'Invalid post id'});
+    }
+
+    if (typeof content !=='string' || !content.trim()) {
+        return res.status(400).send({ data: 'Content is required'});
+    }
+
+    const foundPost = db.prepare('SELECT id FROM posts WHERE id = ?').get(postId);
+
+    if (!foundPost) {
+        return res.status(404).send({ data: 'Post not found' });
+    }
+
+    db.prepare(`INSERT INTO comments (post_id, user_id, content) VALUES (?, ?, ?)`).run(postId, userId, content.trim());
+
+    res.status(201).send({ data: 'Comment created successfully'});
+});
+
 
 
 export default router;
