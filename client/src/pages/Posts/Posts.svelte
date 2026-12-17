@@ -1,6 +1,6 @@
 <script>
     import { onMount } from 'svelte';
-    import { fetchGet, fetchPost } from '../../util/fetch.js';
+    import { fetchGet, fetchPost, fetchPut, fetchDelete } from '../../util/fetch.js';
     import toastr from 'toastr';
 
     let posts = $state([]);
@@ -16,13 +16,18 @@
     let endAt = $state('');
     let dogIds = $state([]);
 
+    let editingPostId = $state(null);
+    let currentUserId = $state(null);
+
     onMount(async () => {
         await loadPosts();
         await loadCategories();
         await loadDogs();
+        await loadCurrentUser();
     });
 
     function resetForm() {
+        editingPostId = null;
         categoryId = null;
         title = '';
         description = '';
@@ -30,6 +35,18 @@
         startAt = '';
         endAt = '';
         dogIds = [];
+    };
+
+    function editPost(post) {
+        editingPostId = post.id;
+
+        categoryId = post.categoryId;
+        title = post.title;
+        description = post.description;
+        location = post.location;
+        startAt = post.startAt ?? '';
+        endAt = post.endAt ?? '';
+        dogIds = post.dogs.map(dog => dog.id);
     };
 
     async function loadPosts() {
@@ -49,6 +66,7 @@
         }
         
     };
+
 
     async function loadCategories(){
 
@@ -112,6 +130,81 @@
         }
     };
 
+    async function loadCurrentUser(){
+        
+        try {
+            const result = await fetchGet('/users/me');
+
+            if (!Number.isInteger(result.data?.id)) {
+                toastr.error('Unable to load current user');
+                return;
+            }
+
+            currentUserId = result.data.id;
+
+        } catch (error) {
+            toastr.error('Unable to access current user');
+        }
+
+        const result = await fetchGet('/users/me');
+
+    };
+
+    async function updatePost(event) {
+        event.preventDefault();
+
+        try {
+            const result = await fetchPut(`/posts/${editingPostId}`, {
+                categoryId,
+                title,
+                description,
+                location,
+                startAt: startAt || null,
+                endAt: endAt || null,
+                dogIds
+            });
+
+            if (result.data === 'Post updated successfully') {
+                toastr.success(result.data);
+
+                resetForm();
+
+                await loadPosts();
+            } else {
+                toastr.error(result.data);
+            }
+        
+        } catch (error) {
+            toastr.error('Unable to update post');
+        }
+    };
+
+    async function deletePost(postId) {
+        const confirmed = window.confirm('Are you sure you want to delete this post?');
+
+        if (!confirmed) {
+            return;
+        }
+
+        try {
+            const result = await fetchDelete(`/posts/${postId}`);
+
+            if (result.data === 'Post deleted successfully') {
+                toastr.success(result.data);
+
+                if (editingPostId === postId) {
+                    resetForm();
+                }
+
+                await loadPosts();
+            } else {
+                toastr.error(result.data);
+            }
+        } catch (error) {
+            toastr.error('Unable to delete post');
+        }
+    };
+
     
 
 
@@ -120,8 +213,8 @@
 </script>
 
 <h1>Feed</h1>
-<h2>Create a post</h2>
-<form class="auth-form" onsubmit={createPost}>
+<h2>{editingPostId === null ? 'Create a post' : 'Edit post'}</h2>
+<form class="auth-form" onsubmit={editingPostId === null ? createPost : updatePost}>
 
     <label for="title">Title</label>
     <input id="title" bind:value={title} required>
@@ -160,7 +253,13 @@
         {/each}
     </fieldset>
 
-    <button type="submit">Create post</button>
+    <button type="submit">
+        {editingPostId === null ? 'Create post' : 'Save changes'}
+    </button>
+
+    {#if editingPostId !== null}
+        <button type="button" onclick={resetForm}>Cancel</button>
+    {/if}
 
 </form>
 
@@ -186,6 +285,12 @@
             <p>{dog.name} - {dog.breed}</p>
 
         {/each}
+
+
+        {#if currentUserId === post.userId}
+            <button type="button" onclick={() => editPost(post)}>Edit</button>
+            <button type="button" onclick={() => deletePost(post.id)}>Delete</button>
+        {/if}
 
     </article>
     
