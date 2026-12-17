@@ -1,7 +1,20 @@
+import http from 'http';
 import 'dotenv/config';
+import { Server } from 'socket.io';
 
 import express from 'express';
 const app = express();
+
+const server = http.createServer(app);
+
+const io = new Server(server, {
+    cors: {
+        origin: 'http://localhost:5173',
+        credentials: true
+    }
+});
+
+app.set('io', io);
 
 app.use(express.json());
 
@@ -17,20 +30,37 @@ app.use(helmet());
 
 
 import session from 'express-session';
-app.use(session({
+const sessionMiddleware = session({
     secret: process.env.SESSION_KEY,
     resave: false,
     saveUninitialized: false,
     cookie: {
         secure: false,
     }
-}));
+});
+app.use(sessionMiddleware);
+io.engine.use(sessionMiddleware);
+
+io.use((socket, next) => {
+    if (socket.request.session?.userId) {
+        return next();
+    }
+    next(new Error('Unauthorized'));
+});
+
+io.on('connection', (socket) => {
+    console.log('A socket connected', socket.id);
+
+    socket.on('disconnect', () => {
+        console.log('A socket disconnected', socket.id);
+    });
+});
 
 
 import { rateLimit } from 'express-rate-limit';
 const limiter = rateLimit({
     windowMs: 15 * 60 * 1000,
-    limit: 100,
+    limit: 1000,
     standardHeaders: 'draft-8',
     legacyHeaders: false,
     ipv6Subnet: 56,
@@ -82,6 +112,6 @@ app.all("/{*splat}", (req, res) => {
 
 const PORT = process.env.PORT ?? 8080;
 
-app.listen(PORT, () => {
+server.listen(PORT, () => {
     console.log("Server is running on port", PORT);
 });

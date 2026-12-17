@@ -56,6 +56,10 @@ router.post('/posts/:postId/comments', isAuthenticated, (req, res) => {
 
     db.prepare(`INSERT INTO comments (post_id, user_id, content) VALUES (?, ?, ?)`).run(postId, userId, content.trim());
 
+    const io = req.app.get('io');
+    
+    io.emit('commentCreated', { postId });
+
     res.status(201).send({ data: 'Comment created successfully'});
 });
 

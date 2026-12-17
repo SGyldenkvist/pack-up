@@ -11,7 +11,15 @@
     import Profile from './pages/Profile/Profile.svelte';
     import Dogs from './pages/Dogs/Dogs.svelte';
     import Posts from './pages/Posts/Posts.svelte';
+    import { socket } from './util/socket.js';
 
+    $effect(() => {
+      if ($isAuthenticated === true) {
+        socket.connect();
+      } else {
+        socket.disconnect();
+      }
+    });
 
     const url = '';
 
@@ -28,9 +36,6 @@
       } else {
         toastr.error('Logout failed');
       }
-
-     
-
       
     };
 

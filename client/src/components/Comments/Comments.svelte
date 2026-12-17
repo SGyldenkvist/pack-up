@@ -2,15 +2,30 @@
     import { onMount } from 'svelte';
     import { fetchGet, fetchPost } from '../../util/fetch.js';
     import toastr from 'toastr';
+    import { socket } from '../../util/socket.js';
+
 
     const { postId } = $props();
 
     let comments = $state([]);
     let content = $state('');
 
-    onMount(async () => {
-        await loadComments();
+    onMount(() => {
+
+        socket.on('commentCreated', handleCommentCreated);
+
+        loadComments();
+
+        return () => {
+            socket.off('commentCreated', handleCommentCreated);
+        };
     });
+
+    function handleCommentCreated(data) {
+        if (data.postId === postId) {
+            loadComments();
+        }
+    }
 
     async function loadComments() {
         try {
