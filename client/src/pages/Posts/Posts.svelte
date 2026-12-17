@@ -2,6 +2,7 @@
     import { onMount } from 'svelte';
     import { fetchGet, fetchPost, fetchPut, fetchDelete } from '../../util/fetch.js';
     import toastr from 'toastr';
+    import Comments from '../../components/Comments/Comments.svelte';
 
     let posts = $state([]);
 
@@ -291,6 +292,8 @@
             <button type="button" onclick={() => editPost(post)}>Edit</button>
             <button type="button" onclick={() => deletePost(post.id)}>Delete</button>
         {/if}
+
+        <Comments postId={post.id} />
 
     </article>
     
