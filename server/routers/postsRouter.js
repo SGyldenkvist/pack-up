@@ -191,11 +191,27 @@ router.put('/posts/:id', isAuthenticated, (req, res) => {
 
     res.status(200).send({ data: 'Post updated successfully'});
 
-
-
-
-
 });
+
+
+router.delete('/posts/:id', isAuthenticated, (req, res) => {
+
+    const userId = req.session.userId;
+    const postId = Number(req.params.id);
+
+    if (!Number.isInteger(postId) || postId <= 0) {
+        return res.status(400).send({ data: 'Invalid post Id'});
+    }
+
+    const deleteResult = db.prepare('DELETE FROM posts WHERE id = ? AND user_id = ?').run(postId, userId);
+
+    if (deleteResult.changes === 0){
+        return res.status(404).send({ data: 'Post not found'});
+    }
+
+    return res.status(200).send({ data: 'Post deleted successfully'});
+});
+
 
 
 
