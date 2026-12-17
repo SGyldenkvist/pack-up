@@ -68,6 +68,9 @@ app.use(categoriesRouter);
 import postsRouter from './routers/postsRouter.js';
 app.use(postsRouter);
 
+import commentsRouter from './routers/commentsRouter.js';
+app.use(commentsRouter); 
+
 app.get('/', (req, res) => {
     res.send({ data: 'PackUp server is running' });
 });
