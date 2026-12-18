@@ -215,7 +215,7 @@
 
 <h1>Feed</h1>
 <h2>{editingPostId === null ? 'Create a post' : 'Edit post'}</h2>
-<form class="auth-form" onsubmit={editingPostId === null ? createPost : updatePost}>
+<form class="form" onsubmit={editingPostId === null ? createPost : updatePost}>
 
     <label for="title">Title</label>
     <input id="title" bind:value={title} required>
@@ -289,8 +289,8 @@
 
 
         {#if currentUserId === post.userId}
-            <button type="button" onclick={() => editPost(post)}>Edit</button>
-            <button type="button" onclick={() => deletePost(post.id)}>Delete</button>
+            <button class="secondary" type="button" onclick={() => editPost(post)}>Edit</button>
+            <button class="danger" type="button" onclick={() => deletePost(post.id)}>Delete</button>
         {/if}
 
         <Comments postId={post.id} />

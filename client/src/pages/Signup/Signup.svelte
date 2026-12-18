@@ -42,7 +42,7 @@
 
 <h1>Sign up</h1>
 
-<div class="auth-form">
+<div class="form">
 
     <label for="name">Profile name</label>
     <input id="name" type="text" bind:value={name}>

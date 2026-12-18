@@ -11,6 +11,7 @@
     import Posts from './pages/Posts/Posts.svelte';
     import { socket } from './util/socket.js';
     import Header from './components/Header/Header.svelte';
+    import Footer from './components/Footer/Footer.svelte';
 
     $effect(() => {
       if ($isAuthenticated === true) {
@@ -57,4 +58,6 @@
     </Route>
 
   </div>
+
+  <Footer />
 </Router>

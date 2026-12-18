@@ -78,7 +78,7 @@
 </script>
 <h1>My profile</h1>
 
-<form class="auth-form" onsubmit={updateProfile}>
+<form class="form" onsubmit={updateProfile}>
     <label for="name">Name</label>
     <input id="name" type="text" bind:value={name} />
 
@@ -91,6 +91,6 @@
     <button type="submit" disabled={!profileLoaded}>Save changes</button>
 
 </form>
-<button type="button" onclick={deleteAccount} disabled={!profileLoaded}>Delete account</button>
+<button class="danger" type="button" onclick={deleteAccount} disabled={!profileLoaded}>Delete account</button>
 
 

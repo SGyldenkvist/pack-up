@@ -24,7 +24,7 @@
 
 <h1>Login</h1>
 
-<div class="auth-form">
+<div class="form">
 
     <label for="email">Email</label>
     <input id="email" type="email" bind:value={email}>

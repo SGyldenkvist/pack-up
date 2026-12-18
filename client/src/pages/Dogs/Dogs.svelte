@@ -133,7 +133,7 @@
 
 <h2>{editingDogId === null ? 'Register your dog' : 'Edit your dog'}</h2>
 
-<form class="auth-form" onsubmit={editingDogId === null ? createDog : updateDog}>
+<form class="form" onsubmit={editingDogId === null ? createDog : updateDog}>
 
     <label for="name">Name</label>
     <input id="name" type="text" bind:value={name} required />
@@ -165,6 +165,6 @@
     <p>{dog.birthDate}</p>
     <p>{dog.gender}</p>
     <p>{dog.bio}</p>
-    <button type="button" onclick={() => editDog(dog)}>Edit</button>
-    <button type="button" onclick={() => deleteDog(dog.id)}>Delete</button>
+    <button class="secondary" type="button" onclick={() => editDog(dog)}>Edit</button>
+    <button class="danger" type="button" onclick={() => deleteDog(dog.id)}>Delete</button>
 {/each}

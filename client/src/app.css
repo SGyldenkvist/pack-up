@@ -18,6 +18,8 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
+  accent-color: var(--accent);
+
   @media (max-width: 1024px) {
     font-size: 16px;
   }
@@ -110,13 +112,14 @@ nav button {
   font: inherit;
   letter-spacing: inherit;
   cursor: pointer;
+  margin: 0;
 }
 
 nav a:hover, nav button:hover {
   opacity: 0.75;
 }   
 
-.auth-form {
+.form {
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -126,22 +129,67 @@ nav a:hover, nav button:hover {
   text-align: left;
 }
 
-.auth-form input, .auth-form button {
+.form input, .form select, .form textarea {
   padding: 8px;
   font: inherit;
 }
 
-.auth-form button {
+input, select, textarea {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background-color: white;
+  color: var(--text);
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+fieldset {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin: 8px 0; 
+}
+
+fieldset label {
+    margin-right: 12px;
+}
+
+button {
   cursor: pointer;
   background-color: var(--accent);
   color: var(--bg);
   border: 1px solid var(--accent);
   border-radius: 6px;
+  font: inherit;
   font-weight: 500;
   padding: 12px;
   margin-top: 8px;
 }
 
-.auth-form button:hover {
+.secondary {
+  background-color: white;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.danger {
+  background-color: white;
+  color: #b34242;
+  border-color: #b34242;
+}
+
+
+button:hover {
   opacity: 0.85;
+}
+
+footer {
+  margin-top: auto;
+  padding: 20px;
+  border-top: 1px solid var(--border);
+  background-color: white;
+  font-size: 14px;
 }
