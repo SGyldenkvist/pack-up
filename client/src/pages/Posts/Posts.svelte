@@ -20,6 +20,9 @@
     let editingPostId = $state(null);
     let currentUserId = $state(null);
 
+    let showForm = $state(false);
+
+
     onMount(async () => {
         await loadPosts();
         await loadCategories();
@@ -36,9 +39,12 @@
         startAt = '';
         endAt = '';
         dogIds = [];
+
+        showForm = false;
     };
 
     function editPost(post) {
+        showForm = true;
         editingPostId = post.id;
 
         categoryId = post.categoryId;
@@ -214,55 +220,59 @@
 </script>
 
 <h1>Feed</h1>
-<h2>{editingPostId === null ? 'Create a post' : 'Edit post'}</h2>
-<form class="form" onsubmit={editingPostId === null ? createPost : updatePost}>
 
-    <label for="title">Title</label>
-    <input id="title" bind:value={title} required>
+{#if !showForm}
+    <button onclick={() => showForm = true}>+ Create post</button>
 
-    <label for="description">Description</label>
-    <textarea id="description" bind:value={description} required></textarea>
+{:else}
+    <h2>{editingPostId === null ? 'Create a post' : 'Edit post'}</h2>
+    <form class="form" onsubmit={editingPostId === null ? createPost : updatePost}>
 
-    <label for="location">Location</label>
-    <input id="location" bind:value={location} required>
+        <label for="title">Title</label>
+        <input id="title" bind:value={title} required>
 
-    <label for="category">Category</label>
-    <select id="category" bind:value={categoryId} required >
-        <option value={null} disabled>Select a category</option>
+        <label for="description">Description</label>
+        <textarea id="description" bind:value={description} required></textarea>
 
-        {#each categories as category (category.id)}
-            <option value={category.id}>{category.name}</option>
-        {/each}
+        <label for="location">Location</label>
+        <input id="location" bind:value={location} required>
 
-    </select>
+        <label for="category">Category</label>
+        <select id="category" bind:value={categoryId} required >
+            <option value={null} disabled>Select a category</option>
 
-    <label for="startAt">Start date and time</label>
-    <input id="startAt" type="datetime-local" bind:value={startAt} />
+            {#each categories as category (category.id)}
+                <option value={category.id}>{category.name}</option>
+            {/each}
 
-    <label for="endAt">End date and time</label>
-    <input id="endAt" type="datetime-local" bind:value={endAt} />
+        </select>
+
+        <label for="startAt">Start date and time</label>
+        <input id="startAt" type="datetime-local" bind:value={startAt} />
+
+        <label for="endAt">End date and time</label>
+        <input id="endAt" type="datetime-local" bind:value={endAt} />
 
 
-    <fieldset>
-        <legend>Select your dogs</legend>
+        <fieldset>
+            <legend>Select your dogs</legend>
 
-        {#each dogs as dog (dog.id)}
-            <label>
-                <input type="checkbox" value={dog.id} bind:group={dogIds} />
-                {dog.name}
-            </label>
-        {/each}
-    </fieldset>
+            {#each dogs as dog (dog.id)}
+                <label>
+                    <input type="checkbox" value={dog.id} bind:group={dogIds} />
+                    {dog.name}
+                </label>
+            {/each}
+        </fieldset>
 
-    <button type="submit">
-        {editingPostId === null ? 'Create post' : 'Save changes'}
-    </button>
+        <button type="submit">
+            {editingPostId === null ? 'Create post' : 'Save changes'}
+        </button>
 
-    {#if editingPostId !== null}
-        <button type="button" onclick={resetForm}>Cancel</button>
-    {/if}
+        <button class="secondary" type="button" onclick={resetForm}>Cancel</button>
 
-</form>
+    </form>
+{/if}
 
 
 {#each posts as post (post.id)}
@@ -289,8 +299,8 @@
 
 
         {#if currentUserId === post.userId}
-            <button class="secondary" type="button" onclick={() => editPost(post)}>Edit</button>
-            <button class="danger" type="button" onclick={() => deletePost(post.id)}>Delete</button>
+            <button class="secondary" onclick={() => editPost(post)}>Edit</button>
+            <button class="danger" onclick={() => deletePost(post.id)}>Delete</button>
         {/if}
 
         <Comments postId={post.id} />
