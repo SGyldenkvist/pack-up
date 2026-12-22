@@ -13,9 +13,38 @@
 
     let editingDogId = $state(null);
 
+    let showForm = $state(false);
+
+
     onMount(async () => {
         await loadDogs();
     });
+
+
+    function resetForm() {
+        editingDogId = null;
+        name = '';
+        breed = '';
+        birthDate = '';
+        gender = '';
+        bio = '';
+
+        showForm = false;
+    };
+
+
+    function editDog(dog) {
+        editingDogId = dog.id;
+
+        name = dog.name;
+        breed = dog.breed ?? '';
+        birthDate = dog.birthDate ?? '';
+        gender = dog.gender ?? '';
+        bio = dog.bio ?? '';
+
+        showForm = true;
+    };
+
 
     async function loadDogs() {
         try {
@@ -31,6 +60,7 @@
             toastr.error('Unable to load dogs. Please try again')
         }
     };
+
 
     async function createDog(event) {
         event.preventDefault();
@@ -58,15 +88,6 @@
         
     };
 
-    function editDog(dog) {
-        editingDogId = dog.id;
-
-        name = dog.name;
-        breed = dog.breed ?? '';
-        birthDate = dog.birthDate ?? '';
-        gender = dog.gender ?? '';
-        bio = dog.bio ?? '';
-    };
 
     async function updateDog(event) {
         event.preventDefault();
@@ -91,15 +112,7 @@
         
         }
     };
-
-    function resetForm() {
-        editingDogId = null;
-        name = '';
-        breed = '';
-        birthDate = '';
-        gender = '';
-        bio = '';
-    };
+ 
 
     async function deleteDog(dogId) {
         const confirmed = window.confirm('Are you sure you want to delete this dog?');
@@ -129,35 +142,69 @@
 
    
 </script>
-<h1>My dogs</h1>
 
-<h2>{editingDogId === null ? 'Register your dog' : 'Edit your dog'}</h2>
+<div class="page-header">
+    <h1>My dogs</h1>
 
-<form class="form" onsubmit={editingDogId === null ? createDog : updateDog}>
+    {#if !showForm}
+        <button onclick={() => showForm = true}>+ Add dog</button>
+    {/if}
 
-    <label for="name">Name</label>
-    <input id="name" type="text" bind:value={name} required />
+</div>
 
-    <label for="breed">Breed</label>
-    <input id="breed" type="text" bind:value={breed} />
+{#if showForm}
 
-    <label for="birthDate">Birth date</label>
-    <input id="birthDate" type="date" bind:value={birthDate} />
 
-    <label for="gender">Gender</label>
-    <input id="gender" type="text" bind:value={gender} />
+<form class="form wide-form card" onsubmit={editingDogId === null ? createDog : updateDog}>
 
+    <h2>{editingDogId === null ? 'Register your dog' : 'Edit your dog'}</h2>
+
+
+    <div class="form-row">
+        <div>
+            <label for="name">Name</label>
+            <input id="name" type="text" bind:value={name} required />
+        </div>
+        
+        <div>
+            <label for="breed">Breed</label>
+            <input id="breed" type="text" bind:value={breed} />
+        </div>
+        
+    </div>
+    
+    <div class="form-row">
+        <div>
+            <label for="birthDate">Birth date</label>
+            <input id="birthDate" type="date" bind:value={birthDate} />
+        </div>
+        
+        <div>
+            <label for="gender">Gender</label>
+            <select id="gender" bind:value={gender}>
+                <option value="">Select gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+            </select>
+            
+        </div>
+        
+    </div>
+
+    
     <label for="bio">Bio</label>
     <textarea id="bio" bind:value={bio} ></textarea>
 
+    <div class="actions">
+        <button type="submit">{editingDogId === null ? 'Register dog' : 'Save changes'}</button>
 
-    <button type="submit">{editingDogId === null ? 'Register dog' : 'Save changes'}</button>
-
-    {#if editingDogId !== null}
-        <button type="button" onclick={resetForm}>Cancel</button>
-    {/if}
+        <button class="secondary" type="button" onclick={resetForm}>Cancel</button>
+    
+    </div>
+    
 
 </form>
+{/if}
 
 {#each dogs as dog (dog.id)}
     <h2>{dog.name}</h2>
