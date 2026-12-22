@@ -66,7 +66,7 @@ p {
 }
 
 #app {
-  width: 1126px;
+  width: 100%;
   max-width: 100%;
   margin: 0 auto;
   text-align: center;
@@ -125,7 +125,7 @@ nav a:hover, nav button:hover {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  width: 600px;
+  width: 900px;
   max-width: 90%;
   margin: 0 auto;
 }
@@ -146,7 +146,7 @@ nav a:hover, nav button:hover {
 }
 
 .wide-form {
-  width: 600px;
+  width: 900px;
 }
 
 .form-row {
@@ -222,7 +222,7 @@ fieldset label {
 }
 
 .post {
-  width: 600px;
+  width: 900px;
   max-width: 90%;
   margin: 24px auto;
   text-align: left;
