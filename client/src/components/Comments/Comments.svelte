@@ -65,14 +65,18 @@
 
 </script>
 
+<hr>
 <h3>Comments</h3>
 
 {#each comments as comment (comment.id)}
-    <p><strong>{comment.authorName}</strong></p>
-    <p>{comment.content}</p>
+    <div class="details comment">
+        <p><strong>{comment.authorName}</strong></p>
+        <p>{comment.content}</p>
+    </div>
+    
 {/each}
 
-<form onsubmit={createComment}>
+<form class="form comment-form" onsubmit={createComment}>
     <label>
         Write a comment
         <textarea bind:value={content} required></textarea>

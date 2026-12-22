@@ -3,6 +3,7 @@
     import { fetchGet, fetchPost, fetchPut, fetchDelete } from '../../util/fetch.js';
     import toastr from 'toastr';
     import Comments from '../../components/Comments/Comments.svelte';
+    import formatDateTime from '../../util/date.js';
 
     let posts = $state([]);
 
@@ -153,8 +154,6 @@
             toastr.error('Unable to access current user');
         }
 
-        const result = await fetchGet('/users/me');
-
     };
 
     async function updatePost(event) {
@@ -219,12 +218,16 @@
 
 </script>
 
-<h1>Feed</h1>
+<div class="page-header">
 
-{#if !showForm}
-    <button onclick={() => showForm = true}>+ Create post</button>
+    <h1>Feed</h1>
 
-{:else}
+    {#if !showForm}
+        <button onclick={() => showForm = true}>+ Create post</button>
+    {/if}
+</div>
+
+{#if showForm}
     <form class="form wide-form card" onsubmit={editingPostId === null ? createPost : updatePost}>
         
         <h2>{editingPostId === null ? 'Create a post' : 'Edit post'}</h2>
@@ -286,7 +289,7 @@
             {/each}
         </fieldset>
 
-        <div class="row-form form-actions">
+        <div class="actions">
 
             <button type="submit">
             {editingPostId === null ? 'Create post' : 'Save changes'}
@@ -301,20 +304,37 @@
 
 
 {#each posts as post (post.id)}
-    <article>
-        <h2>{post.title}</h2>
-        <p>{post.authorName}</p>
-        <p>{post.categoryName}</p>
-        <p>{post.description}</p>
-        <p>{post.location}</p>
+    <article class="card post">
 
-        {#if post.startAt}
-            <p>Start: {post.startAt}</p>
-        {/if}
+        <div class="card-header">
 
-        {#if post.endAt}
-            <p>End: {post.endAt}</p>
-        {/if}
+            <h2>{post.title}</h2>
+
+            {#if currentUserId === post.userId}
+                <div class="actions">
+                    <button class="secondary" onclick={() => editPost(post)}>Edit</button>
+                    <button class="danger" onclick={() => deletePost(post.id)}>Delete</button>
+                </div> 
+            {/if}
+
+        </div>
+
+        <p class="post-meta">{post.authorName} · {post.categoryName}</p>
+        <p class ="post-description">{post.description}</p>
+        
+        <div class="details">
+            <p>Location: {post.location}</p>
+
+            {#if post.startAt}
+                <p>Start: {formatDateTime(post.startAt)}</p>
+            {/if}
+
+            {#if post.endAt}
+                <p>End: {formatDateTime(post.endAt)}</p>
+            {/if}
+
+        </div>
+        
 
         <h3>Dogs</h3>
         {#each post.dogs as dog (dog.id)}
@@ -323,11 +343,7 @@
         {/each}
 
 
-        {#if currentUserId === post.userId}
-            <button class="secondary" onclick={() => editPost(post)}>Edit</button>
-            <button class="danger" onclick={() => deletePost(post.id)}>Delete</button>
-        {/if}
-
+        
         <Comments postId={post.id} />
 
     </article>
