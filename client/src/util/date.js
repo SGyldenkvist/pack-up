@@ -5,3 +5,10 @@ export default function formatDateTime(date){
     });
 };
 
+export function formatDate(date){
+    return new Date(date).toLocaleDateString('en-GB', {
+        dateStyle: 'medium'
+    });
+
+};
+

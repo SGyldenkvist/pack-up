@@ -221,14 +221,14 @@ fieldset label {
   gap: 12px;
 }
 
-.post {
+.content-card {
   width: 900px;
   max-width: 90%;
   margin: 24px auto;
   text-align: left;
 }
 
-.post-meta {
+.card-meta {
   font-size: 14px;
   margin-bottom: 16px;
 }
@@ -241,6 +241,7 @@ fieldset label {
   background-color: var(--bg);
   border-radius: 6px;
   padding: 12px;
+  margin-bottom: 12px;
 }
 
 hr {

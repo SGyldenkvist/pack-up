@@ -55,6 +55,8 @@
         startAt = post.startAt ?? '';
         endAt = post.endAt ?? '';
         dogIds = post.dogs.map(dog => dog.id);
+
+        window.scrollTo(0, 0);
     };
 
     async function loadPosts() {
@@ -304,7 +306,7 @@
 
 
 {#each posts as post (post.id)}
-    <article class="card post">
+    <article class="card content-card">
 
         <div class="card-header">
 
@@ -319,7 +321,7 @@
 
         </div>
 
-        <p class="post-meta">{post.authorName} · {post.categoryName}</p>
+        <p class="card-meta">{post.authorName} · {post.categoryName}</p>
         <p class ="post-description">{post.description}</p>
         
         <div class="details">

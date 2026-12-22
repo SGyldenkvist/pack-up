@@ -2,6 +2,7 @@
     import { onMount } from 'svelte';
     import { fetchGet, fetchPost, fetchPut, fetchDelete } from '../../util/fetch.js';
     import toastr from 'toastr';
+    import { formatDate } from '../../util/date.js';
 
     let dogs = $state([]);
 
@@ -43,6 +44,8 @@
         bio = dog.bio ?? '';
 
         showForm = true;
+
+        window.scrollTo(0,0);
     };
 
 
@@ -202,16 +205,39 @@
     
     </div>
     
-
 </form>
 {/if}
 
 {#each dogs as dog (dog.id)}
-    <h2>{dog.name}</h2>
-    <p>{dog.breed}</p>
-    <p>{dog.birthDate}</p>
-    <p>{dog.gender}</p>
+
+<article class="card content-card">
+    <div class="card-header">
+        <h2>{dog.name}</h2>
+
+        <div class="actions">
+            <button class="secondary" onclick={() => editDog(dog)}>Edit</button>
+            <button class="danger" onclick={() => deleteDog(dog.id)}>Delete</button>
+        </div>
+        
+    </div>
+    
+    <p class="card-meta">{dog.breed}</p>
+    
+    {#if dog.birthDate || dog.gender}
+    <div class="details">
+        {#if dog.birthDate}
+            <p>Birth date: {formatDate(dog.birthDate)}</p>
+        {/if}
+
+        {#if dog.gender}
+            <p>Gender: {dog.gender}</p>
+        {/if}
+
+    </div>
+    {/if}
+    
     <p>{dog.bio}</p>
-    <button class="secondary" type="button" onclick={() => editDog(dog)}>Edit</button>
-    <button class="danger" type="button" onclick={() => deleteDog(dog.id)}>Delete</button>
+
+</article>
+    
 {/each}
