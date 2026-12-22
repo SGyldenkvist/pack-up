@@ -1,9 +1,11 @@
 :root {
   --text: #526056;
   --text-h: #23362a;
-  --bg: #f7f8f4;
-  --border: #d9e1d8;
+  --bg: #eef1eb;
+  --border: #c5d0c4;
   --accent: #3d624b;
+
+  --input-border: #849185;
 
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
@@ -134,8 +136,40 @@ nav a:hover, nav button:hover {
   font: inherit;
 }
 
-input, select, textarea {
+.wide-form {
+  width: 600px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.form-row > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form select {
+  height: 44px;
+}
+
+.card {
+  background-color: white;
   border: 1px solid var(--border);
+  padding: 24px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+
+input, select, textarea {
+  border: 1px solid var(--input-border);
   border-radius: 6px;
   background-color: white;
   color: var(--text);
@@ -155,6 +189,12 @@ fieldset {
 
 fieldset label {
     margin-right: 12px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
 }
 
 button {

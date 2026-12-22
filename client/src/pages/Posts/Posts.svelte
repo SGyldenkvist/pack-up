@@ -225,11 +225,31 @@
     <button onclick={() => showForm = true}>+ Create post</button>
 
 {:else}
-    <h2>{editingPostId === null ? 'Create a post' : 'Edit post'}</h2>
-    <form class="form" onsubmit={editingPostId === null ? createPost : updatePost}>
+    <form class="form wide-form card" onsubmit={editingPostId === null ? createPost : updatePost}>
+        
+        <h2>{editingPostId === null ? 'Create a post' : 'Edit post'}</h2>
 
-        <label for="title">Title</label>
-        <input id="title" bind:value={title} required>
+        <div class="form-row">
+
+            <div>
+                <label for="title">Title</label>
+                <input id="title" bind:value={title} required>
+            </div>
+
+            <div>
+                <label for="category">Category</label>
+                <select id="category" bind:value={categoryId} required >
+                    <option value={null} disabled>Select a category</option>
+
+                    {#each categories as category (category.id)}
+                        <option value={category.id}>{category.name}</option>
+                    {/each}
+
+                </select>
+
+            </div>
+
+        </div>
 
         <label for="description">Description</label>
         <textarea id="description" bind:value={description} required></textarea>
@@ -237,22 +257,23 @@
         <label for="location">Location</label>
         <input id="location" bind:value={location} required>
 
-        <label for="category">Category</label>
-        <select id="category" bind:value={categoryId} required >
-            <option value={null} disabled>Select a category</option>
 
-            {#each categories as category (category.id)}
-                <option value={category.id}>{category.name}</option>
-            {/each}
+        <div class="form-row">
 
-        </select>
+            <div>
+                <label for="startAt">Start date and time</label>
+                <input id="startAt" type="datetime-local" bind:value={startAt} />
+            </div>
 
-        <label for="startAt">Start date and time</label>
-        <input id="startAt" type="datetime-local" bind:value={startAt} />
+            <div>
+                <label for="endAt">End date and time</label>
+                <input id="endAt" type="datetime-local" bind:value={endAt} />
+            </div>
 
-        <label for="endAt">End date and time</label>
-        <input id="endAt" type="datetime-local" bind:value={endAt} />
+        </div>
 
+    
+        
 
         <fieldset>
             <legend>Select your dogs</legend>
@@ -265,12 +286,16 @@
             {/each}
         </fieldset>
 
-        <button type="submit">
+        <div class="row-form form-actions">
+
+            <button type="submit">
             {editingPostId === null ? 'Create post' : 'Save changes'}
-        </button>
+            </button>
 
-        <button class="secondary" type="button" onclick={resetForm}>Cancel</button>
+            <button class="secondary" type="button" onclick={resetForm}>Cancel</button>
 
+        </div>
+        
     </form>
 {/if}
 
