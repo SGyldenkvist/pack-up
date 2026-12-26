@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import db from '../database/connection.js';
 import isAuthenticated from '../middleware/isAuthenticated.js';
+import validateDog from '../util/validateDog.js';
 
 const router = Router();
 
@@ -31,24 +32,10 @@ router.post('/dogs', isAuthenticated, (req, res) => {
 
     const { name, breed, birthDate, gender, bio } = req.body ?? {};
 
-    if (typeof name !== 'string' || !name.trim()) {
-        return res.status(400).send({ data: 'Name is required'});
-    }
+    const validationError = validateDog(req.body ?? {});
 
-    if (breed != null && typeof breed !== 'string') {
-        return res.status(400).send({ data: 'Invalid breed'});
-    }
-
-    if (birthDate != null && typeof birthDate !== 'string') {
-        return res.status(400).send({ data: 'Invalid birth date'});
-    }
-
-    if (gender != null && typeof gender !== 'string') {
-        return res.status(400).send({ data: 'Invalid gender'});
-    }
-
-    if ( bio != null && typeof bio !== 'string') {
-        return res.status(400).send({ data: 'Invalid bio'});
+    if (validationError) {
+        return res.status(400).send({ data: validationError.join('. ')});
     }
 
 
@@ -66,26 +53,12 @@ router.put('/dogs/:id', isAuthenticated, (req, res) => {
 
     const { name, breed, birthDate, gender, bio } = req.body ?? {};
 
-    if (typeof name !== 'string' || !name.trim()) {
-        return res.status(400).send({ data: 'Name is required'});
-    }
+    const validationError = validateDog(req.body ?? {});
 
-    if (breed != null && typeof breed !== 'string') {
-        return res.status(400).send({ data: 'Invalid breed'});
+    if (validationError) {
+        return res.status(400).send({ data: validationError.join('. ')});
     }
-
-    if (birthDate != null && typeof birthDate !== 'string') {
-        return res.status(400).send({ data: 'Invalid birth date'});
-    }
-
-    if (gender != null && typeof gender !== 'string') {
-        return res.status(400).send({ data: 'Invalid gender'});
-    }
-
-    if ( bio != null && typeof bio !== 'string') {
-        return res.status(400).send({ data: 'Invalid bio'});
-    }
-
+    
     if (!Number.isInteger(dogId) || dogId <= 0) {
         return res.status(400).send({ data: 'Invalid dog ID'});
     }

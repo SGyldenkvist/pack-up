@@ -47,6 +47,6 @@ function validatePost({ categoryId, title, description, location, startAt, endAt
         return errors;
     }
     return null;
-}
+};
 
 export default validatePost;
