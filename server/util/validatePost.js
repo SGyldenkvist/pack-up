@@ -1,50 +1,51 @@
 function validatePost({ categoryId, title, description, location, startAt, endAt, dogIds }) {
 
+    const errors = [];
+
     if (!Number.isInteger(categoryId) || categoryId <= 0){
-        return 'Invalid category Id';
+        errors.push('Invalid category Id');
     }
 
     if (typeof title !=='string' || !title.trim()) {
-        return 'Title is required';
+        errors.push('Title is required');
     }
 
     if (typeof description !=='string' || !description.trim()) {
-        return 'Description is required';
+        errors.push('Description is required');
     }
 
     if (typeof location !== 'string' || !location.trim()) {
-        return 'Location is required';
+        errors.push('Location is required');
     }
 
     if (startAt != null && (typeof startAt !== 'string' || Number.isNaN(Date.parse(startAt)))) {
-        return 'Invalid start date';
+        errors.push('Invalid start date');
     }
 
     if (endAt != null && (typeof endAt !== 'string' || Number.isNaN(Date.parse(endAt)))) {
-        return 'Invalid end date';
-    }
+        errors.push('Invalid end date');
 
-    if (endAt != null && startAt == null) {
-        return 'End date requires a start date';
-    }
+    } else if (endAt != null && startAt == null) {
+        errors.push('End date requires a start date');
 
-    if (startAt != null && endAt != null && Date.parse(endAt) < Date.parse(startAt)) {
-        return 'End date cannot be before start date';
+    } else if (typeof startAt === 'string' && typeof endAt === 'string' && Date.parse(endAt) < Date.parse(startAt)) {
+        errors.push('End date cannot be before start date');
     }
 
     if (!Array.isArray(dogIds) || dogIds.length === 0) {
-        return 'At least one dog is required';
+        errors.push('At least one dog is required');
+
+    } else if (!dogIds.every(dogId => Number.isInteger(dogId) && dogId > 0)) {
+        errors.push('Invalid dog Id');
+
+    } else if (new Set(dogIds).size !== dogIds.length) {
+        errors.push('Duplicate dog Ids');
     }
 
-    if (!dogIds.every(dogId => Number.isInteger(dogId) && dogId > 0)) {
-        return 'Invalid dog Id';
+
+    if (errors.length > 0){
+        return errors;
     }
-
-    if (new Set(dogIds).size !== dogIds.length) {
-        return 'Duplicate dog Ids';
-    }
-
-
     return null;
 }
 

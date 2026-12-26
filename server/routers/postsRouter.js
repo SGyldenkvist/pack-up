@@ -55,10 +55,14 @@ router.post('/posts', isAuthenticated, (req, res) => {
     const { categoryId, title, description, location, startAt, endAt, dogIds } = req.body ?? {};
 
   
-    const validationError = validatePost(req.body ?? {});
+    const validationError = validatePost(req.body ?? {}) ?? [];
 
-    if (validationError) {
-        return res.status(400).send({ data: validationError});
+    if (typeof startAt === 'string' && Date.parse(startAt) < Date.now()) {
+        validationError.push('Start date connot be in the past');
+    }
+
+    if (validationError.length > 0) {
+        return res.status(400).send({ data: validationError.join('. ')});
     }
 
 
@@ -138,7 +142,7 @@ router.put('/posts/:id', isAuthenticated, (req, res) => {
     const validationError = validatePost(req.body ?? {});
 
     if (validationError) {
-        return res.status(400).send({ data: validationError});
+        return res.status(400).send({ data: validationError.join('. ')});
     }
 
     const foundCategory = db.prepare('SELECT id FROM categories WHERE id = ?').get(categoryId);
