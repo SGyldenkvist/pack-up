@@ -346,7 +346,7 @@
 
 
         
-        <Comments postId={post.id} />
+        <Comments postId={post.id} currentUserId={currentUserId} />
 
     </article>
     

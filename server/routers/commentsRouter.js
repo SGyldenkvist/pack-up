@@ -57,12 +57,77 @@ router.post('/posts/:postId/comments', isAuthenticated, (req, res) => {
     db.prepare(`INSERT INTO comments (post_id, user_id, content) VALUES (?, ?, ?)`).run(postId, userId, content.trim());
 
     const io = req.app.get('io');
-    
-    io.emit('commentCreated', { postId });
+
+    io.emit('commentChanged', { postId });
 
     res.status(201).send({ data: 'Comment created successfully'});
 });
 
+router.put('/posts/:postId/comments/:commentId', isAuthenticated, (req, res) => {
+    
+    const postId = Number(req.params.postId);
+    const commentId = Number(req.params.commentId);
+    const userId = req.session.userId;
+
+    const { content } = req.body ?? {};
+
+
+    if (!Number.isInteger(postId) || postId <=0) {
+        return res.status(400).send({ data: 'Invalid post id'});
+    }
+
+    if (!Number.isInteger(commentId) || commentId <=0) {
+        return res.status(400).send({ data: 'Invalid comment id'});
+    }
+
+    if (typeof content !== 'string' || !content.trim()) {
+        return res.status(400).send({data: 'Content is required'});
+    }
+
+    const updateResult = db.prepare('UPDATE comments SET content = ? WHERE id = ? AND post_id = ? AND user_id = ?').run(content.trim(), commentId, postId, userId);
+    
+    if (updateResult.changes === 0){
+        return res.status(404).send({ data: 'Comment not found'});
+    }
+
+    const io = req.app.get('io');
+
+    io.emit('commentChanged', { postId });
+
+    res.status(200).send({ data: 'Comment updated successfully'});
+
+
+
+
+});
+
+router.delete('/posts/:postId/comments/:commentId', isAuthenticated, (req, res) => {
+ 
+    const postId = Number(req.params.postId);
+    const commentId = Number(req.params.commentId);
+    const userId = req.session.userId;
+
+    if (!Number.isInteger(postId) || postId <=0) {
+        return res.status(400).send({ data: 'Invalid post id'});
+    }
+
+    if (!Number.isInteger(commentId) || commentId <=0) {
+        return res.status(400).send({ data: 'Invalid comment id'});
+    }
+
+    const deleteResult = db.prepare('DELETE FROM comments WHERE id = ? AND post_id = ? AND user_id = ?').run(commentId, postId, userId);
+    
+    if (deleteResult.changes === 0){
+        return res.status(404).send({ data: 'Comment not found'});
+    }
+
+    const io = req.app.get('io');
+
+    io.emit('commentChanged', { postId });
+
+    res.status(200).send({ data: 'Comment deleted successfully'});
+
+});
 
 
 export default router;
